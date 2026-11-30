@@ -1,12 +1,12 @@
 services:
   
   db:
-    image: postgres:16
-    container_name: database
+    image: postgres:16-alpine
+    container_name: app-database
     environment:
       POSTGRES_DB: todo_app
       POSTGRES_USER: todo_app
-      POSTGRES_PASSWORD: waleed
+      POSTGRES_PASSWORD: todo_local_dev
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
@@ -14,38 +14,42 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U todo_app -d todo_app"]
       interval: 5s
+      timeout: 5s
       retries: 10
     networks:
       - todo-app
 
   backend:
-    build: ./backend
     container_name: app-backend
+    build: ./backend
     environment:
       DB_HOST: db
       DB_PORT: 5432
       DB_NAME: todo_app
       DB_USERNAME: todo_app
       DB_PASSWORD: waleed
+      SERVER_ADDRESS: 0.0.0.0
+    ports:
+      - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
-    ports:
-      - "8080:8080"
     networks:
       - todo-app
 
   frontend:
     build: ./frontend
     container_name: app-frontend
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "5173:80"
     depends_on:
       - backend
-    ports:
-      - "5173:5173" 
     networks:
       - todo-app
 
 volumes:
   pgdata:
-networks:
+networks: 
   todo-app:

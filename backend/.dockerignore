@@ -1,0 +1,10 @@
+target
+.git
+.gitattributes
+.gitignore
+.vercel
+vercel.json
+Dockerfile
+.dockerignore
+.env*
+*.log

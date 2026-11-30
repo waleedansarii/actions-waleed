@@ -6,13 +6,12 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-
-ARG VITE_API_URL=http://localhost:8080
-ENV VITE_API_URL=$VITE_API_URL
-RUN npm run build
-
+RUN npm run build \
+ && find dist -name '*.js' -exec sed -i 's|http://localhost:8080||g' {} +
 
 # Stage 2
 FROM nginx:alpine
+ENV BACKEND_URL=http://backend:8080
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
 EXPOSE 80
