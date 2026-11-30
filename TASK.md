@@ -16,10 +16,12 @@ A full-stack project demonstrating Docker containerization and automated CI/CD p
 
 ## Project Structure
 
+```text
 actions-waleed/
-├── .github/workflows/
-│   ├── frontend-cicd.yaml
-│   └── backend-cicd.yaml
+├── .github/
+│   └── workflows/
+│       ├── frontend-cicd.yaml
+│       └── backend-cicd.yaml
 ├── frontend/
 │   ├── Dockerfile
 │   └── vercel.json
@@ -28,7 +30,6 @@ actions-waleed/
 │   └── vercel.json
 ├── compose.yaml
 └── README.md
-
 ## Run Locally
 
 Clone the repository:
