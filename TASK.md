@@ -30,6 +30,8 @@ actions-waleed/
 │   └── vercel.json
 ├── compose.yaml
 └── README.md
+```
+
 ## Run Locally
 
 Clone the repository:
